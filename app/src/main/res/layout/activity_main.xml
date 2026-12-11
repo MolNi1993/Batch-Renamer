@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/appbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/appbar_bg"
+        android:orientation="vertical">
+
+        <Toolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:theme="@android:style/ThemeOverlay.Material.Dark.ActionBar"
+            android:popupTheme="@style/Popup"
+            android:titleTextAppearance="@style/ToolbarTitle" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="8dp">
+
+            <!-- 1. Dateien wählen -->
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/CardTitle" android:text="@string/card1_title" />
+                <TextView style="@style/Hint"
+                    android:text="@string/card1_hint" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+                    <Button
+                        android:id="@+id/btnPickFiles"
+                        style="@style/Btn.Tonal"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="@string/btn_files" />
+                    <Button
+                        android:id="@+id/btnPickFolder"
+                        style="@style/Btn.Tonal"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="6dp"
+                        android:text="@string/btn_folder" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnPickFolderDeep"
+                    style="@style/Btn.Tonal"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/btn_folder_deep" />
+
+                <TextView
+                    android:id="@+id/tvSelection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/sel_none"
+                    android:textColor="@color/text"
+                    android:textSize="14sp" />
+
+                <TextView style="@style/Label" android:text="@string/lbl_filter" />
+                <EditText
+                    android:id="@+id/etFilter"
+                    style="@style/Field"
+                    android:hint="@string/hint_filter"
+                    android:inputType="text|textNoSuggestions" />
+
+                <TextView style="@style/Label" android:text="@string/lbl_sort" />
+                <Spinner
+                    android:id="@+id/spSort"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp" />
+
+                <Button
+                    android:id="@+id/btnClearList"
+                    style="@style/Btn.Tonal"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/btn_clear_list" />
+            </LinearLayout>
+
+            <!-- 2. Umbenennungsart -->
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/CardTitle" android:text="@string/card2_title" />
+
+                <RadioGroup
+                    android:id="@+id/rgMode"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:checkedButton="@+id/rbNumber">
+                    <RadioButton
+                        android:id="@+id/rbNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="44dp"
+                        android:text="@string/mode_number"
+                        android:textColor="@color/text"
+                        android:textSize="15sp" />
+                    <RadioButton
+                        android:id="@+id/rbReplace"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="44dp"
+                        android:text="@string/mode_replace"
+                        android:textColor="@color/text"
+                        android:textSize="15sp" />
+                    <RadioButton
+                        android:id="@+id/rbAffix"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="44dp"
+                        android:text="@string/mode_affix"
+                        android:textColor="@color/text"
+                        android:textSize="15sp" />
+                </RadioGroup>
+
+                <!-- Nummerieren -->
+                <LinearLayout
+                    android:id="@+id/groupNumber"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+                    <TextView style="@style/Label" android:text="@string/lbl_base" />
+                    <EditText
+                        android:id="@+id/etBase"
+                        style="@style/Field"
+                        android:hint="@string/hint_base"
+                        android:inputType="text|textNoSuggestions" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView style="@style/Label" android:text="@string/lbl_start" />
+                            <EditText
+                                android:id="@+id/etStart"
+                                style="@style/Field"
+                                android:inputType="number"
+                                android:maxLength="9"
+                                android:text="1" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <TextView style="@style/Label" android:text="@string/lbl_digits" />
+                            <EditText
+                                android:id="@+id/etDigits"
+                                style="@style/Field"
+                                android:inputType="number"
+                                android:maxLength="1"
+                                android:text="3" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <CheckBox
+                        android:id="@+id/cbPerFolder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="44dp"
+                        android:text="@string/cb_per_folder"
+                        android:textColor="@color/text"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- Suchen & Ersetzen -->
+                <LinearLayout
+                    android:id="@+id/groupReplace"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+                    <TextView style="@style/Label" android:text="@string/lbl_search" />
+                    <EditText
+                        android:id="@+id/etSearch"
+                        style="@style/Field"
+                        android:hint="@string/hint_search"
+                        android:inputType="text|textNoSuggestions" />
+                    <TextView style="@style/Label" android:text="@string/lbl_replace" />
+                    <EditText
+                        android:id="@+id/etReplace"
+                        style="@style/Field"
+                        android:hint="@string/hint_replace"
+                        android:inputType="text|textNoSuggestions" />
+                    <CheckBox
+                        android:id="@+id/cbIgnoreCase"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="44dp"
+                        android:text="@string/cb_ignore_case"
+                        android:textColor="@color/text"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <!-- Präfix / Suffix -->
+                <LinearLayout
+                    android:id="@+id/groupAffix"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+                    <TextView style="@style/Label" android:text="@string/lbl_prefix" />
+                    <EditText
+                        android:id="@+id/etPrefix"
+                        style="@style/Field"
+                        android:hint="@string/hint_prefix"
+                        android:inputType="text|textNoSuggestions" />
+                    <TextView style="@style/Label" android:text="@string/lbl_suffix" />
+                    <EditText
+                        android:id="@+id/etSuffix"
+                        style="@style/Field"
+                        android:hint="@string/hint_suffix"
+                        android:inputType="text|textNoSuggestions" />
+                </LinearLayout>
+
+                <TextView style="@style/Hint"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/hint_ext_kept" />
+
+                <Button
+                    android:id="@+id/btnResetRules"
+                    style="@style/Btn.Tonal"
+                    android:layout_width="match_parent"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/btn_reset_rules" />
+            </LinearLayout>
+
+            <!-- Fortschritt -->
+            <LinearLayout style="@style/Card">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView
+                        style="@style/CardTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/progress_title" />
+                    <TextView
+                        android:id="@+id/tvPercent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="0 %"
+                        android:textColor="@color/primary"
+                        android:textSize="17sp" />
+                </LinearLayout>
+                <ProgressBar
+                    android:id="@+id/progress"
+                    style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:max="100"
+                    android:minHeight="10dp"
+                    android:progress="0"
+                    android:progressBackgroundTint="@color/outline"
+                    android:progressTint="@color/primary"
+                    android:scaleY="1.6" />
+                <TextView
+                    android:id="@+id/tvStatus"
+                    style="@style/Hint"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/status_ready" />
+                <TextView
+                    android:id="@+id/tvTime"
+                    style="@style/Hint"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="@color/primary"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnStart"
+                style="@style/Btn.Primary"
+                android:layout_width="match_parent"
+                android:text="@string/btn_start" />
+
+            <Button
+                android:id="@+id/btnCancel"
+                style="@style/Btn.Danger"
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_cancel"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="14dp"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/btnReset"
+                    style="@style/Btn.Tonal"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="@string/btn_reset_all" />
+                <Button
+                    android:id="@+id/btnExit"
+                    style="@style/Btn.Danger"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    android:text="@string/btn_exit" />
+            </LinearLayout>
+
+            <!-- 3. Vorschau (ganz unten, zwei ausklappbare Bereiche) -->
+            <LinearLayout style="@style/Card">
+                <TextView style="@style/CardTitle" android:text="@string/card3_title" />
+                <TextView
+                    android:id="@+id/tvPreviewSummary"
+                    style="@style/Hint"
+                    android:text="@string/preview_none" />
+
+                <TextView
+                    android:id="@+id/hdrChanged"
+                    style="@style/SectionHeader"
+                    android:layout_marginTop="12dp"
+                    />
+                <TextView
+                    android:id="@+id/tvPreviewChanged"
+                    style="@style/PreviewBox" />
+
+                <TextView
+                    android:id="@+id/hdrSame"
+                    style="@style/SectionHeader"
+                    android:layout_marginTop="10dp"
+                    />
+                <TextView
+                    android:id="@+id/tvPreviewSame"
+                    style="@style/PreviewBox" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

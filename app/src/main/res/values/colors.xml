@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#4F46E5</color>
+    <color name="primary_dark">#3730A3</color>
+    <color name="accent">#06B6D4</color>
+    <color name="bg">#F3F4FA</color>
+    <color name="card">#FFFFFF</color>
+    <color name="outline">#DCDFEC</color>
+    <color name="text">#1C2030</color>
+    <color name="text2">#5F667A</color>
+    <color name="tonal">#E6E7FF</color>
+    <color name="on_tonal">#3730A3</color>
+    <color name="danger">#DC2626</color>
+    <color name="danger_tonal">#FDE2E2</color>
+    <color name="ok">#15803D</color>
+    <color name="disabled">#A9AEC0</color>
+    <color name="preview_bg">#F6F7FC</color>
+</resources>

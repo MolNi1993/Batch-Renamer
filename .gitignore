@@ -1,0 +1,17 @@
+# Build output and caches
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+
+# Local configuration
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing – never commit keys or passwords
+*.jks
+*.keystore
+keystore.properties

@@ -1,0 +1,63 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Signatur-Daten (optional): keystore.properties im Projektordner.
+// Fehlt die Datei, wird die Release-APK unsigniert gebaut.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'app.batchrenamer'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'app.batchrenamer'
+        minSdk 30
+        targetSdk 36
+        versionCode 5
+        versionName '5.0'
+
+        resValue 'string', 'app_name', 'Batch Renamer'
+        // Standardsprache nach der Installation und Sprachwahl-Bildschirm beim ersten Start
+        buildConfigField 'String', 'DEFAULT_LANG', '"en"'
+        buildConfigField 'boolean', 'LANG_PICKER_ON_FIRST_START', 'true'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
